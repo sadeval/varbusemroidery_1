@@ -12,7 +12,7 @@
   --vb-user: #2b2418;
   position: fixed;
   right: 20px;
-  bottom: 20px;
+  bottom: 72px;
   z-index: 150;
   font-family: inherit;
   font-size: 14px;
@@ -55,12 +55,19 @@ html.light .vb-assistant {
   color: var(--vb-gold-ink);
   cursor: pointer;
   box-shadow: 0 14px 34px rgba(0, 0, 0, .32);
-  transition: transform .18s ease, box-shadow .18s ease;
+  transition: transform .18s ease, box-shadow .18s ease, opacity .18s ease;
 }
 
 .vb-launcher:hover {
   transform: translateY(-2px);
   box-shadow: 0 18px 40px rgba(0, 0, 0, .4);
+}
+
+.vb-assistant.is-open .vb-launcher {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(4px);
 }
 
 .vb-launcher:focus-visible,
@@ -79,8 +86,8 @@ html.light .vb-assistant {
   display: flex;
   flex-direction: column;
   width: min(380px, calc(100vw - 32px));
-  max-height: min(600px, calc(100vh - 110px));
-  max-height: min(600px, calc(100dvh - 110px));
+  max-height: min(600px, calc(100vh - 170px));
+  max-height: min(600px, calc(100dvh - 170px));
   overflow: hidden;
   border: 1px solid var(--vb-border);
   border-radius: 20px;
@@ -323,13 +330,13 @@ html.light .vb-assistant {
   .vb-assistant {
     left: 12px;
     right: 12px;
-    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(64px + env(safe-area-inset-bottom, 0px));
   }
 
   .vb-panel {
     width: 100%;
-    max-height: calc(100vh - 100px - env(safe-area-inset-bottom, 0px));
-    max-height: calc(100dvh - 100px - env(safe-area-inset-bottom, 0px));
+    max-height: calc(100vh - 160px - env(safe-area-inset-bottom, 0px));
+    max-height: calc(100dvh - 160px - env(safe-area-inset-bottom, 0px));
     border-radius: 18px;
   }
 
