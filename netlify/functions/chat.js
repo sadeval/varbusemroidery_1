@@ -100,6 +100,14 @@ function cleanMessages(input) {
   return cleaned;
 }
 
+// Страховка: якщо відповідь про ціну/тираж/1 шт. не згадала оцифрування — додаємо пояснення.
+function needsDigitizationNote(userText, reply) {
+  const trigger = /(цін|кошт|варт|тираж|мінімальн|одн(?:у|а|і|ієї|ією|ій)|1\s*шт|штук)/i;
+  return trigger.test(userText) && !/оцифруван/i.test(reply);
+}
+
+const DIGITIZATION_NOTE = 'Для 1–2 шт. оцифрування макета платне (100–1000+ грн залежно від складності), для 3 шт. одного дизайну — безкоштовне.';
+
 exports.handler = async (event) => {
   const origin = event.headers.origin || event.headers.Origin || '';
 
@@ -217,7 +225,12 @@ exports.handler = async (event) => {
       });
     }
 
-    return reply(200, { ok: true, reply: content.slice(0, 4000) });
+    const lastUser = messages[messages.length - 1].content;
+    const finalReply = needsDigitizationNote(lastUser, content)
+      ? content + '\n\n' + DIGITIZATION_NOTE
+      : content;
+
+    return reply(200, { ok: true, reply: finalReply.slice(0, 4000) });
   } catch (error) {
     if (error && error.name === 'AbortError') {
       return reply(504, {
